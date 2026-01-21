@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Meat Consumption Dashboard</title>
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="header">
+    <h1>Global Meat Consumption Insights</h1>
+</div>
+
+<div class="controls">
+    <div class="controls-container">
+        <div class="controls-intro">
+            <p>
+                This dashboard visualizes how meat consumption patterns correlate with economic wealth across the globe. 
+                Use the <strong>Year Slider</strong> to see how habits have changed over three decades, and the 
+                <strong>Continent Filter</strong> to drill down into specific regions. 
+                You can hover over data points for specific details or use the <strong>Scroll Wheel</strong> to zoom into the scatter plot.
+            </p>
+        </div>
+
+        <div class="controls-inputs">
+            <div class="controls-row">
+                <div class="control-group">
+                    <label for="yearSlider">Select Year: <span id="yearVal">2020</span></label>
+                    <input type="range" id="yearSlider" min="1990" max="2020" value="2020" step="1">
+                </div>
+                
+                <div class="control-group">
+                    <label for="continentSelect">Select Continent:</label>
+                    <select id="continentSelect">
+                        <option value="All">All continents</option>
+                    </select>
+                </div>
+            </div>
+            <div id="global-legend" class="legend-container"></div>
+        </div>
+    </div>
+</div>
+
+<div class="dashboard-grid">
+    <div class="chart-container">
+        <div id="line-chart-title" class="chart-title">Global Average Meat Consumption Trends</div>
+        <div id="line-chart"></div>
+    </div>
+    <div class="chart-container">
+        <div id="scatter-plot-title" class="chart-title">Economic Wealth vs. Total Annual Meat Consumption</div>
+        <div id="scatter-plot"></div>
+    </div>
+    <div class="chart-container">
+        <div class="chart-title">Average Meat Protein Preferences by Continent</div>
+        <div id="stacked-bar"></div>
+    </div>
+    <div class="chart-container">
+        <div class="chart-title">Top 10 Highest Meat Consuming Nations</div>
+        <div id="bar-chart"></div>
+    </div>
+</div>
+
+<div id="tooltip" class="tooltip"></div>
+
+<script src="charts.js"></script>
+</body>
+</html>
